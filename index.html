@@ -203,444 +203,150 @@ h1 {
         grid-template-columns: 1fr;
     }
 }
+
+.countries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.country {
+    background-color: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    transition: all 0.5s ease;
+    text-decoration: none;
+    color: inherit;
+    animation: fadeInUp 0.6s ease-out;
+    animation-fill-mode: both;
+    position: relative;
+    text-align: center;
+    padding: 20px;
+}
+
+.country:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.country::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, #3498db, #9b59b6);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    z-index: -1;
+}
+
+.country:hover::before {
+    opacity: 0.8;
+}
+
+.country h2 {
+    margin: 0;
+    color: #3498db;
+    font-size: 1.8em;
+    transition: color 0.3s ease;
+}
+
+.country:hover h2 {
+    color: #fff;
+}
+
+.country p {
+    margin-top: 10px;
+    font-size: 1em;
+    transition: color 0.3s ease;
+}
+
+.country:hover p {
+    color: #f0f0f0;
+}
 </style>
 </head>
-<body>
-<div class="container">
-    <div class="header">
+<body><div class="container"><div class="header">
         <h1>Музыкальная география</h1>
         <div class="search-container">
-            <input type="text" id="search-bar" placeholder="Поиск композиторов...">
+            <input type="text" id="search-bar" placeholder="Поиск стран...">
         </div>
-    </div>
-    <div class="composers-grid">
-        <a href="./babajanian/" class="composer">
-            <img src="./babajanian/images/babajanian.jpg" alt="Арно Бабаджанян">
-            <div class="composer-content">
-                <h2>Арно Бабаджанян</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Армения 🇦🇲</p>
-                <p><strong>Известные произведения:</strong> Элегия, Ноктюрн, Героическая баллада</p>
-            </div>
-        </a>
-        <a href="./bach/" class="composer">
-            <img src="./bach/images/bach.jpg" alt="Иоганн Себастьян Бах">
-            <div class="composer-content">
-                <h2>Иоганн Себастьян Бах</h2>
-                <p><strong>Период:</strong> Барокко</p>
-                <p><strong>Страна:</strong> Германия 🇩🇪</p>
-                <p><strong>Известные произведения:</strong> Бранденбургские концерты, Хорошо темперированный клавир</p>
-            </div>
-        </a>
-        <a href="./beethoven/" class="composer">
-            <img src="./beethoven/images/beethoven.jpg" alt="Людвиг ван Бетховен">
-            <div class="composer-content">
-                <h2>Людвиг ван Бетховен</h2>
-                <p><strong>Период:</strong> Классицизм, Романтизм</p>
-                <p><strong>Страна:</strong> Германия 🇩🇪</p>
-                <p><strong>Известные произведения:</strong> Симфония №5, Симфония №9 (Ода к радости)</p>
-            </div>
-        </a>        
-        <a href="./bizet/" class="composer">
-            <img src="./bizet/images/bizet.jpg" alt="Жорж Бизе">
-            <div class="composer-content">
-                <h2>Жорж Бизе</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Франция 🇫🇷</p>
-                <p><strong>Известные произведения:</strong> Кармен, Арлезианка</p>
-            </div>
-        </a>
-        <a href="./borodin/" class="composer">
-            <img src="./borodin/images/borodin.jpg" alt="Александр Порфирьевич Бородин">
-            <div class="composer-content">
-                <h2>Александр Порфирьевич Бородин</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Князь Игорь, Богатырская симфония</p>
-            </div>
-        </a>
-        <a href="./wagner/" class="composer">
-            <img src="./wagner/images/wagner.jpg" alt="Рихард Вагнер">
-            <div class="composer-content">
-                <h2>Рихард Вагнер</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Германия 🇩🇪</p>
-                <p><strong>Известные произведения:</strong> Кольцо нибелунгов, Лоэнгрин</p>
-            </div>
-        </a>
-        <a href="./verdi/" class="composer">
-            <img src="./verdi/images/verdi.jpg" alt="Джузеппе Верди">
-            <div class="composer-content">
-                <h2>Джузеппе Верди</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Италия 🇮🇹</p>
-                <p><strong>Известные произведения:</strong> Травиата, Риголетто, Аида</p>
-            </div>
-        </a>
-        <a href="./vivaldi/" class="composer">
-            <img src="./vivaldi/images/vivaldi.jpg" alt="Антонио Вивальди">
-            <div class="composer-content">
-                <h2>Антонио Вивальди</h2>
-                <p><strong>Период:</strong> Барокко</p>
-                <p><strong>Страна:</strong> Италия 🇮🇹</p>
-                <p><strong>Известные произведения:</strong> Времена года, Глория</p>
-            </div>
-        </a>
-        <a href="./gavrilin/" class="composer">
-            <img src="./gavrilin/images/gavrilin.jpg" alt="Валерий Александрович Гаврилин">
-            <div class="composer-content">
-                <h2>Валерий Александрович Гаврилин</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Русская тетрадь, Домик в Коломне</p>
-            </div>
-        </a>
-        <a href="./haydn/" class="composer">
-            <img src="./haydn/images/haydn.jpg" alt="Йозеф Гайдн">
-            <div class="composer-content">
-                <h2>Йозеф Гайдн</h2>
-                <p><strong>Период:</strong> Классицизм</p>
-                <p><strong>Страна:</strong> Австрия 🇦🇹</p>
-                <p><strong>Известные произведения:</strong> Симфония №94 (Сюрприз), Оратория «Сотворение мира»</p>
-            </div>
-        </a>
-        <a href="./handel/" class="composer">
-            <img src="./handel/images/handel.jpg" alt="Георг Фридрих Гендель">
-            <div class="composer-content">
-                <h2>Георг Фридрих Гендель</h2>
-                <p><strong>Период:</strong> Барокко</p>
-                <p><strong>Страна:</strong> Германия 🇩🇪</p>
-                <p><strong>Известные произведения:</strong> Оратория "Мессия", Музыка на воде</p>
-            </div>
-        </a>
-        <a href="./gershwin/" class="composer">
-            <img src="./gershwin/images/gershwin.jpg" alt="Джордж Гершвин">
-            <div class="composer-content">
-                <h2>Джордж Гершвин</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> США 🇺🇸</p>
-                <p><strong>Известные произведения:</strong> Рапсодия в стиле блюз, Порги и Бесс</p>
-            </div>
-        </a>
-        <a href="./glazunov/" class="composer">
-            <img src="./glazunov/images/glazunov.jpg" alt="Александр Глазунов">
-            <div class="composer-content">
-                <h2>Александр Глазунов</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Балет "Раймонда", Симфония №4</p>
-            </div>
-        </a>
-        <a href="./glinka/" class="composer">
-            <img src="./glinka/images/glinka.jpg" alt="Михаил Иванович Глинка">
-            <div class="composer-content">
-                <h2>Михаил Иванович Глинка</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Жизнь за царя, Руслан и Людмила</p>
-            </div>
-        </a>
-        <a href="./grieg/" class="composer">
-            <img src="./grieg/images/grieg.jpg" alt="Эдвард Григ">
-            <div class="composer-content">
-                <h2>Эдвард Григ</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Норвегия 🇳🇴</p>
-                <p><strong>Известные произведения:</strong> Пер Гюнт, Лирические пьесы</p>
-            </div>
-        </a>
-        <a href="./dvorak/" class="composer">
-            <img src="./dvorak/images/dvorak.jpg" alt="Антонин Дворжак">
-            <div class="composer-content">
-                <h2>Антонин Дворжак</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Чехия 🇨🇿</p>
-                <p><strong>Известные произведения:</strong> Симфония №9 (Из нового света), Славянские танцы</p>
-            </div>
-        </a>
-        <a href="./debussy/" class="composer">
-            <img src="./debussy/images/debussy.jpg" alt="Клод Дебюсси">
-            <div class="composer-content">
-                <h2>Клод Дебюсси</h2>
-                <p><strong>Период:</strong> Импрессионизм</p>
-                <p><strong>Страна:</strong> Франция 🇫🇷</p>
-                <p><strong>Известные произведения:</strong> Лунный свет, Пеллеас и Мелизанда</p>
-            </div>
-        </a>
-        <a href="./kabalevsky/" class="composer">
-            <img src="./kabalevsky/images/kabalevsky.jpg" alt="Дмитрий Борисович Кабалевский">
-            <div class="composer-content">
-                <h2>Дмитрий Борисович Кабалевский</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Кадетская симфония, Реквием</p>
-            </div>
-        </a>
-        <a href="./liszt/" class="composer">
-            <img src="./liszt/images/liszt.jpg" alt="Ференц Лист">
-            <div class="composer-content">
-                <h2>Ференц Лист</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Венгрия 🇭🇺</p>
-                <p><strong>Известные произведения:</strong> Венгерская рапсодия, Мефисто-вальс</p>
-            </div>
-        </a>
-        <a href="./lyadov/" class="composer">
-            <img src="./lyadov/images/lyadov.jpg" alt="Анатолий Константинович Лядов">
-            <div class="composer-content">
-                <h2>Анатолий Константинович Лядов</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Кикимора, Восходящее солнце</p>
-            </div>
-        </a>
-        <a href="./mendelssohn/" class="composer">
-            <img src="./mendelssohn/images/mendelssohn.jpg" alt="Феликс Мендельсон">
-            <div class="composer-content">
-                <h2>Феликс Мендельсон</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Германия 🇩🇪</p>
-                <p><strong>Известные произведения:</strong> Свадебный марш, Симфония №4 (Итальянская)</p>
-            </div>
-        </a>
-        <a href="./mozart/" class="composer">
-            <img src="./mozart/images/mozart.jpg" alt="Вольфганг Амадей Моцарт">
-            <div class="composer-content">
-                <h2>Вольфганг Амадей Моцарт</h2>
-                <p><strong>Период:</strong> Классицизм</p>
-                <p><strong>Страна:</strong> Австрия 🇦🇹</p>
-                <p><strong>Известные произведения:</strong> Волшебная флейта, Симфония №41 (Юпитер)</p>
-            </div>
-        </a>
-        <a href="./mussorgsky/" class="composer">
-            <img src="./mussorgsky/images/mussorgsky.jpg" alt="Модест Петрович Мусоргский">
-            <div class="composer-content">
-                <h2>Модест Петрович Мусоргский</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Борис Годунов, Картинки с выставки</p>
-            </div>
-        </a>
-        <a href="./paganini/" class="composer">
-            <img src="./paganini/images/paganini.jpg" alt="Никколо Паганини">
-            <div class="composer-content">
-                <h2>Никколо Паганини</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Италия 🇮🇹</p>
-                <p><strong>Известные произведения:</strong> Каприс №24, Вечное движение</p>
-            </div>
-        </a>
-        <a href="./prokofiev/" class="composer">
-            <img src="./prokofiev/images/prokofiev.jpg" alt="Сергей Сергеевич Прокофьев">
-            <div class="composer-content">
-                <h2>Сергей Сергеевич Прокофьев</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Ромео и Джульетта, Петр и волк</p>
-            </div>
-        </a>
-        <a href="./piazzolla/" class="composer">
-            <img src="./piazzolla/images/piazzolla.jpg" alt="Астор Пьяццолла">
-            <div class="composer-content">
-                <h2>Астор Пьяццолла</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Аргентина 🇦🇷</p>
-                <p><strong>Известные произведения:</strong> Libertango, Oblivion</p>
-            </div>
-        </a>
-        <a href="./ravel/" class="composer">
-            <img src="./ravel/images/ravel.jpg" alt="Морис Равель">
-            <div class="composer-content">
-                <h2>Морис Равель</h2>
-                <p><strong>Период:</strong> Импрессионизм</p>
-                <p><strong>Страна:</strong> Франция 🇫🇷</p>
-                <p><strong>Известные произведения:</strong> Болеро, Дафнис и Хлоя</p>
-            </div>
-        </a>
-        <a href="./rachmaninoff/" class="composer">
-            <img src="./rachmaninoff/images/rachmaninoff.jpg" alt="Сергей Васильевич Рахманинов">
-            <div class="composer-content">
-                <h2>Сергей Васильевич Рахманинов</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Концерт №2 для фортепиано, Вокализ</p>
-            </div>
-        </a>
-        <a href="./rimsky-korsakov/" class="composer">
-            <img src="./rimsky-korsakov/images/rimsky-korsakov.jpg" alt="Николай Андреевич Римский-Корсаков">
-            <div class="composer-content">
-                <h2>Николай Андреевич Римский-Корсаков</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Шехеразада, Снегурочка</p>
-            </div>
-        </a>
-        <a href="./rossini/" class="composer">
-            <img src="./rossini/images/rossini.jpg" alt="Джоаккино Россини">
-            <div class="composer-content">
-                <h2>Джоаккино Россини</h2>
-                <p><strong>Период:</strong> Классицизм, Ранний романтизм</p>
-                <p><strong>Страна:</strong> Италия 🇮🇹</p>
-                <p><strong>Известные произведения:</strong> Севильский цирюльник, Вильгельм Телль</p>
-            </div>
-        </a>
-        <a href="./rybnikov/" class="composer">
-            <img src="./rybnikov/images/rybnikov.jpg" alt="Алексей Рыбников">
-            <div class="composer-content">
-                <h2>Алексей Рыбников</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Юнона и Авось, Звезда и смерть Хоакина Мурьеты</p>
-            </div>
-        </a>
-        <a href="./sviridov/" class="composer">
-            <img src="./sviridov/images/sviridov.jpg" alt="Георгий Васильевич Свиридов">
-            <div class="composer-content">
-                <h2>Георгий Васильевич Свиридов</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Метель, Патетическая оратория</p>
-            </div>
-        </a>
-        <a href="./scriabin/" class="composer">
-            <img src="./scriabin/images/scriabin.jpg" alt="Александр Николаевич Скрябин">
-            <div class="composer-content">
-                <h2>Александр Николаевич Скрябин</h2>
-                <p><strong>Период:</strong> Романтизм, Модернизм</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Поэма экстаза, Прометей</p>
-            </div>
-        </a>
-        <a href="./smetana/" class="composer">
-            <img src="./smetana/images/smetana.jpg" alt="Бедржих Сметана">
-            <div class="composer-content">
-                <h2>Бедржих Сметана</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Чехия 🇨🇿</p>
-                <p><strong>Известные произведения:</strong> Моя родина, Проданная невеста</p>
-            </div>
-        </a>
-        <a href="./stravinsky/" class="composer">
-            <img src="./stravinsky/images/stravinsky.jpg" alt="Игорь Федорович Стравинский">
-            <div class="composer-content">
-                <h2>Игорь Федорович Стравинский</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Весна священная, Жар-птица</p>
-            </div>
-        </a>
-        <a href="./tariverdiev/" class="composer">
-            <img src="./tariverdiev/images/tariverdiev.jpg" alt="Микаэл Таривердиев">
-            <div class="composer-content">
-                <h2>Микаэл Таривердиев</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> 17 мгновений весны, Ирония судьбы</p>
-            </div>
-        </a>
-        <a href="./falla/" class="composer">
-            <img src="./falla/images/falla.jpg" alt="Мануэль де Фалья">
-            <div class="composer-content">
-                <h2>Мануэль де Фалья</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Испания 🇪🇸</p>
-                <p><strong>Известные произведения:</strong> Ночи в садах Испании, Любовь-волшебница</p>
-            </div>
-        </a>
-        <a href="./khachaturian/" class="composer">
-            <img src="./khachaturian/images/khachaturian.jpg" alt="Арам Ильич Хачатурян">
-            <div class="composer-content">
-                <h2>Арам Ильич Хачатурян</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Армения 🇦🇲</p>
-                <p><strong>Известные произведения:</strong> Спартак, Гаянэ</p>
-            </div>
-        </a>
-        <a href="./tchaikovsky/" class="composer">
-            <img src="./tchaikovsky/images/tchaikovsky.jpg" alt="Петр Ильич Чайковский">
-            <div class="composer-content">
-                <h2>Петр Ильич Чайковский</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Лебединое озеро, Щелкунчик, Евгений Онегин</p>
-            </div>
-        </a>
-        <a href="./ciurlionis/" class="composer">
-            <img src="./ciurlionis/images/ciurlionis.jpg" alt="Микалоюс Чюрлёнис">
-            <div class="composer-content">
-                <h2>Микалоюс Чюрлёнис</h2>
-                <p><strong>Период:</strong> Романтизм, Символизм</p>
-                <p><strong>Страна:</strong> Литва 🇱🇹</p>
-                <p><strong>Известные произведения:</strong> Соната леса, Море</p>
-            </div>
-        </a>
-        <a href="./chopin/" class="composer">
-            <img src="./chopin/images/chopin.jpg" alt="Фредерик Шопен">
-            <div class="composer-content">
-                <h2>Фредерик Шопен</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Польша 🇵🇱</p>
-                <p><strong>Известные произведения:</strong> Ноктюрны, Полонез</p>
-            </div>
-        </a>
-        <a href="./shostakovich/" class="composer">
-            <img src="./shostakovich/images/shostakovich.png" alt="Дмитрий Дмитриевич Шостакович">
-            <div class="composer-content">
-                <h2>Дмитрий Дмитриевич Шостакович</h2>
-                <p><strong>Период:</strong> Современная классическая музыка</p>
-                <p><strong>Страна:</strong> Россия 🇷🇺</p>
-                <p><strong>Известные произведения:</strong> Симфония №7 (Ленинградская), Опера "Нос"</p>
-            </div>
-        </a>
-        <a href="./strauss-ii/" class="composer">
-            <img src="./strauss-ii/images/strauss-ii.jpg" alt="Иоганн Штраус II">
-            <div class="composer-content">
-                <h2>Иоганн Штраус II</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Австрия 🇦🇹</p>
-                <p><strong>Известные произведения:</strong> Голубой Дунай, Летучая мышь</p>
-            </div>
-        </a>
-        <a href="./schubert/" class="composer">
-            <img src="./schubert/images/schubert.jpg" alt="Франц Шуберт">
-            <div class="composer-content">
-                <h2>Франц Шуберт</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Австрия 🇦🇹</p>
-                <p><strong>Известные произведения:</strong> Лидер «Лесной царь», Симфония №8 (Неоконченная)</p>
-            </div>
-        </a>
-        <a href="./schumann/" class="composer">
-            <img src="./schumann/images/schumann.jpg" alt="Роберт Шуман">
-            <div class="composer-content">
-                <h2>Роберт Шуман</h2>
-                <p><strong>Период:</strong> Романтизм</p>
-                <p><strong>Страна:</strong> Германия 🇩🇪</p>
-                <p><strong>Известные произведения:</strong> Карнавал, Альбом для юношества</p>
-            </div>
-        </a>
-
-        <!-- Add more composer links here -->
-    </div>
-</div>
-
+    </div><div class="countries-grid">
+<a href="./argentina/" class="country" style="animation-delay: 0.1s;">
+<h2>Аргентина 🇦🇷</h2>
+<p>Композиторов: 1</p>
+</a>
+<a href="./armenia/" class="country" style="animation-delay: 0.2s;">
+<h2>Армения 🇦🇲</h2>
+<p>Композиторов: 2</p>
+</a>
+<a href="./austria/" class="country" style="animation-delay: 0.30000000000000004s;">
+<h2>Австрия 🇦🇹</h2>
+<p>Композиторов: 4</p>
+</a>
+<a href="./czechia/" class="country" style="animation-delay: 0.4s;">
+<h2>Чехия 🇨🇿</h2>
+<p>Композиторов: 2</p>
+</a>
+<a href="./france/" class="country" style="animation-delay: 0.5s;">
+<h2>Франция 🇫🇷</h2>
+<p>Композиторов: 3</p>
+</a>
+<a href="./germany/" class="country" style="animation-delay: 0.6000000000000001s;">
+<h2>Германия 🇩🇪</h2>
+<p>Композиторов: 6</p>
+</a>
+<a href="./hungary/" class="country" style="animation-delay: 0.7000000000000001s;">
+<h2>Венгрия 🇭🇺</h2>
+<p>Композиторов: 1</p>
+</a>
+<a href="./italy/" class="country" style="animation-delay: 0.8s;">
+<h2>Италия 🇮🇹</h2>
+<p>Композиторов: 4</p>
+</a>
+<a href="./lithuania/" class="country" style="animation-delay: 0.9s;">
+<h2>Литва 🇱🇹</h2>
+<p>Композиторов: 1</p>
+</a>
+<a href="./norway/" class="country" style="animation-delay: 1.0s;">
+<h2>Норвегия 🇳🇴</h2>
+<p>Композиторов: 1</p>
+</a>
+<a href="./poland/" class="country" style="animation-delay: 1.1s;">
+<h2>Польша 🇵🇱</h2>
+<p>Композиторов: 1</p>
+</a>
+<a href="./russia/" class="country" style="animation-delay: 1.2000000000000002s;">
+<h2>Россия 🇷🇺</h2>
+<p>Композиторов: 17</p>
+</a>
+<a href="./spain/" class="country" style="animation-delay: 1.3s;">
+<h2>Испания 🇪🇸</h2>
+<p>Композиторов: 1</p>
+</a>
+<a href="./usa/" class="country" style="animation-delay: 1.4000000000000001s;">
+<h2>США 🇺🇸</h2>
+<p>Композиторов: 1</p>
+</a>
+</div></div>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const searchBar = document.getElementById('search-bar');
-    const composers = document.querySelectorAll('.composer');
+    const countries = document.querySelectorAll('.country');
 
     searchBar.addEventListener('input', function() {
         const searchTerm = this.value.toLowerCase();
 
-        composers.forEach(composer => {
-            const composerName = composer.querySelector('h2').textContent.toLowerCase();
-            const composerPeriod = composer.querySelector('p:nth-of-type(1)').textContent.toLowerCase();
-            const composerWorks = composer.querySelector('p:nth-of-type(2)').textContent.toLowerCase();
+        countries.forEach(country => {
+            const countryName = country.querySelector('h2').textContent.toLowerCase();
 
-            if (composerName.includes(searchTerm) || composerPeriod.includes(searchTerm) || composerWorks.includes(searchTerm)) {
-                composer.style.display = 'block';
+            if (countryName.includes(searchTerm)) {
+                country.style.display = 'block';
             } else {
-                composer.style.display = 'none';
+                country.style.display = 'none';
             }
         });
     });
