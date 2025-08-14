@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Джордж Гершвин</title>
+    <link rel="icon" href="../images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f5f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: #ecf0f1;
+            text-align: center;
+            padding: 60px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 1.2em;
+            opacity: 0.8;
+        }
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 40px;
+        }
+        .main-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        .sidebar {
+            flex: 0 0 350px;
+        }
+        .photo {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .photo:hover img {
+            transform: scale(1.05);
+        }
+        .music-player {
+            width: 100%;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .audio-player {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .playlist {
+            list-style-type: none;
+            padding: 0;
+        }
+        .playlist li {
+            cursor: pointer;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .playlist li:hover {
+            background-color: #e0e0e0;
+            transform: translateX(5px);
+        }
+        .playlist li.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #1e3a8a;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #3b82f6;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #3b82f6;
+            border: 4px solid #f8f5f0;
+        }
+        .quote {
+            font-style: italic;
+            color: #555;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 5px solid #3b82f6;
+            background-color: #e0f2fe;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 24px;
+            background-color: #3b82f6;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .back-button:hover {
+            background-color: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        #readMoreBtn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+        #readMoreBtn:hover {
+            background-color: #1e3a8a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .hidden {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            .sidebar {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Джордж Гершвин</h1>
+            <p class="subtitle">Американский композитор и пианист (1898-1937 гг.)</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content">
+            <div class="main-info">
+                <h2>Биография</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <p><strong>1898</strong> - Родился 26 сентября в Нью-Йорке (Бруклин).</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1910</strong> - В возрасте 12 лет решил связать свою жизнь с музыкой после встречи с юным скрипачом Максом Розеном.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1918</strong> - Начал зарабатывать на жизнь музыкой, играя в ресторанах и давая частные уроки.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1924</strong> - Написал "Rhapsody in Blue", одно из своих самых известных произведений.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1935</strong> - Премьера оперы "Порги и Бесс", принесшей Гершвину мировую славу.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1937</strong> - Скончался 11 июля в Лос-Анджелесе после операции на головном мозге.</p>
+                    </div>
+                </div>
+                
+                <div id="additionalInfo" class="hidden">
+                    <p>Джордж Гершвин родился в семье еврейских эмигрантов из России. В детстве он был неуправляемым ребенком, который не любил учиться и часто встревал в драки.</p>
+                    <p>Гершвин не получил полноценного музыкального образования, но благодаря своим природным способностям быстро освоил технику игры на фортепиано.</p>
+                    <p>Он стал пионером в сочетании классической музыки и джаза, создав уникальный стиль, который принес ему мировую известность.</p>
+                    <p>Опера "Порги и Бесс" стала революционной не только в музыкальном плане, но и в социальном: это был первый спектакль в Америке, на котором могли присутствовать представители разных рас.</p>
+                    <p>Гершвин создал более 300 песен, 2 оперы и 9 мюзиклов за свою короткую, но яркую жизнь.</p>
+                </div>
+                
+                <button id="readMoreBtn">Читать больше</button>
+                
+                <h2>Известные произведения</h2>
+                <ul>
+                    <li>"Rhapsody in Blue" (1924)</li>
+                    <li>"An American in Paris" (1928)</li>
+                    <li>"Porgy and Bess" (1935)</li>
+                    <li>"Summertime" из оперы "Порги и Бесс"</li>
+                    <li>"I Got Rhythm" (1930)</li>
+                    <li>"Fascinating Rhythm" (1924)</li>
+                    <li>"The Man I Love" (1924)</li>
+                    <li>"Embraceable You" (1928)</li>
+                    <li>"Someone to Watch Over Me" (1926)</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar">
+                <div class="photo">
+                    <img src="../gershwin/images/gershwin.jpg" alt="Джордж Гершвин" title="Портрет Джорджа Гершвина">
+                </div>
+                <div class="music-player">
+                    <audio id="audio-player" class="audio-player" controls>
+                        Your browser does not support the audio element.
+                    </audio>
+                    <ul class="playlist" id="playlist">
+                        <li data-src="../gershwin/music/04 - Джордж Гершвин - Рапсодия в блюзовых тонах_(Audio-VK4.ru).mp3">Rhapsody in Blue</li>
+                        <li data-src="../gershwin/music/03 - Гершвин опера Порги и Бесс - Колыбельная Клары .mp3">Колыбельная Клары (Опера "Порги и Бесс")</li>
+                    </ul>
+                </div>
+                <h2>Интересные факты</h2>
+                <ul>
+                    <li>Настоящее имя Гершвина - Яков Гершовиц.</li>
+                    <li>Он научился играть на фортепиано самостоятельно.</li>
+                    <li>"Rhapsody in Blue" была написана всего за три недели.</li>
+                    <li>Гершвин был также талантливым художником.</li>
+                    <li>"Summertime" стала самой популярной мелодией 20 века.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="quote">
+            "Жизнь похожа на джаз... она лучше, когда ты импровизируешь." - Джордж Гершвин
+        </div>
+        
+        <a href="../" class="back-button">Вернуться к списку композиторов</a>
+    </div>
+
+    <script>
+        document.getElementById('readMoreBtn').addEventListener('click', function() {
+            var additionalInfo = document.getElementById('additionalInfo');
+            var btn = document.getElementById('readMoreBtn');
+            
+            if (additionalInfo.classList.contains('hidden')) {
+                additionalInfo.classList.remove('hidden');
+                btn.textContent = 'Скрыть';
+            } else {
+                additionalInfo.classList.add('hidden');
+                btn.textContent = 'Читать больше';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = document.getElementById('audio-player');
+            const playlist = document.getElementById('playlist');
+            const playlistItems = playlist.getElementsByTagName('li');
+
+            function playTrack(track) {
+                audioPlayer.src = track.getAttribute('data-src');
+                audioPlayer.play();
+                track.classList.add('active');
+            }
+
+            function removeActiveClass() {
+                for (let i = 0; i < playlistItems.length; i++) {
+                    playlistItems[i].classList.remove('active');
+                }
+            }
+
+            playlist.addEventListener('click', function(e) {
+                if (e.target && e.target.nodeName === "LI") {
+                    removeActiveClass();
+                    playTrack(e.target);
+                }
+            });
+
+            audioPlayer.addEventListener('ended', function() {
+                let currentTrack = playlist.getElementsByClassName('active')[0];
+                let nextTrack = currentTrack.nextElementSibling;
+                if (nextTrack) {
+                    removeActiveClass();
+                    playTrack(nextTrack);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

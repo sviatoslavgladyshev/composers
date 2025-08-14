@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Иоганн Штраус (сын)</title>
+    <link rel="icon" href="../images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #fff5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #742a2a, #9b2c2c);
+            color: #fff;
+            text-align: center;
+            padding: 60px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 1.2em;
+            opacity: 0.8;
+        }
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 40px;
+        }
+        .main-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        .sidebar {
+            flex: 0 0 350px;
+        }
+        .photo {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .photo:hover img {
+            transform: scale(1.05);
+        }
+        .music-player {
+            width: 100%;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .audio-player {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .playlist {
+            list-style-type: none;
+            padding: 0;
+        }
+        .playlist li {
+            cursor: pointer;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #fed7d7;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .playlist li:hover {
+            background-color: #feb2b2;
+            transform: translateX(5px);
+        }
+        .playlist li.active {
+            background-color: #9b2c2c;
+            color: white;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #742a2a;
+            border-bottom: 2px solid #9b2c2c;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #9b2c2c;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #9b2c2c;
+            border: 4px solid #fff5f5;
+        }
+        .quote {
+            font-style: italic;
+            color: #555;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 5px solid #9b2c2c;
+            background-color: #fed7d7;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 24px;
+            background-color: #9b2c2c;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .back-button:hover {
+            background-color: #742a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        #readMoreBtn {
+            background-color: #9b2c2c;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+        #readMoreBtn:hover {
+            background-color: #742a2a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .hidden {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            .sidebar {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Иоганн Штраус (сын)</h1>
+            <p class="subtitle">Австрийский композитор, скрипач, дирижёр (1825-1899 гг.)</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content">
+            <div class="main-info">
+                <h2>Биография</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <p><strong>1825</strong> - Родился 25 октября в Вене в семье известного композитора И. Штрауса.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1844</strong> - Начал выступать как дирижёр собственного оркестра.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1863-1870</strong> - Занимал пост дирижёра венских придворных балов.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1867</strong> - Создал знаменитые вальсы "На прекрасном голубом Дунае" и "Жизнь артиста".</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1874</strong> - Написал оперетту "Летучая мышь".</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1885</strong> - Создал оперетту "Цыганский барон".</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1856-1886</strong> - Неоднократно гастролировал в России.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1899</strong> - Скончался 3 июня в Вене.</p>
+                    </div>
+                </div>
+                
+                <div id="additionalInfo" class="hidden">
+                    <p>Иоганн Штраус-младший известен как "король вальсов" за свой значительный вклад в развитие этого танцевального жанра.</p>
+                    <p>Он написал около 500 произведений танцевальной музыки, многие из которых до сих пор пользуются огромной популярностью.</p>
+                    <p>Штраус не только продолжил семейную музыкальную традицию, но и значительно превзошел своего отца по популярности и мастерству.</p>
+                    <p>Его творчество оказало значительное влияние на развитие венской оперетты и вдохновило многих последующих композиторов.</p>
+                    <p>Штраус был особенно любим в России, где регулярно проводил летние гастрольные сезоны в Павловске.</p>
+                </div>
+                
+                <button id="readMoreBtn">Читать больше</button>
+                
+                <h2>Известные произведения</h2>
+                <ul>
+                    <li>Вальс "На прекрасном голубом Дунае" (1867)</li>
+                    <li>Вальс "Жизнь артиста" (1867)</li>
+                    <li>Вальс "Сказки Венского леса" (1868)</li>
+                    <li>Вальс "Прощание с Петербургом" (1858)</li>
+                    <li>Оперетта "Летучая мышь" (1874)</li>
+                    <li>Оперетта "Цыганский барон" (1885)</li>
+                    <li>Оперетта "Римский карнавал" (1873)</li>
+                    <li>"Императорский вальс" (1890)</li>
+                    <li>Полька "Трик-трак" (1858)</li>
+                    <li>Полька "Гром и молния" (1868)</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar">
+                <div class="photo">
+                    <img src="../strauss-ii/images/strauss-ii.jpg" alt="Иоганн Штраус (сын)" title="Портрет Иоганна Штрауса (сына)">
+                </div>
+                <div class="music-player">
+                    <audio id="audio-player" class="audio-player" controls>
+                        Your browser does not support the audio element.
+                    </audio>
+                    <ul class="playlist" id="playlist">
+                        <li data-src="../strauss-ii/music/02 - Иоганн Штраус - ВАЛЬС ИЗ ОПЕРЕТТЫ ЛЕТУЧАЯ МЫШЬ  (audiopoisk.com).mp3">Вальс из оперетты "Летучая Мышь"</li>
+                        <li data-src="../strauss-ii/music/02 - Полька 'Гром и молния' Штраус.mp3">Полька "Гром и молния"</li>
+                        <li data-src="../strauss-ii/music/03 - Иоган Штраус - Полька Пиццикато  (audiopoisk.com).mp3">Полька Пиццикато</li>
+                        <li data-src="../strauss-ii/music/06 - И.Штраус-сын - На охоте - Полька.mp3">На охоте - Полька</li>
+                        <li data-src="../strauss-ii/music/Штраус - венский вальс (www.hotplayer.ru).mp3">Венский вальс</li>
+                    </ul>
+                </div>
+                <h2>Интересные факты</h2>
+                <ul>
+                    <li>Штраус начал свою карьеру, конкурируя с собственным отцом.</li>
+                    <li>Он был трижды женат, и его третья жена Адель была еврейкой, что создавало проблемы в антисемитской Вене.</li>
+                    <li>Вальс "На прекрасном голубом Дунае" стал неофициальным гимном Австрии.</li>
+                    <li>Штраус дирижировал оркестром в более чем 20,000 выступлениях за свою жизнь.</li>
+                    <li>Он был удостоен звания почетного гражданина Вены в 1863 году.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="quote">
+            "Музыка - универсальный язык человечества." - Иоганн Штраус (сын)
+        </div>
+        
+        <a href="../" class="back-button">Вернуться к списку композиторов</a>
+    </div>
+
+    <script>
+        document.getElementById('readMoreBtn').addEventListener('click', function() {
+            var additionalInfo = document.getElementById('additionalInfo');
+            var btn = document.getElementById('readMoreBtn');
+            
+            if (additionalInfo.classList.contains('hidden')) {
+                additionalInfo.classList.remove('hidden');
+                btn.textContent = 'Скрыть';
+            } else {
+                additionalInfo.classList.add('hidden');
+                btn.textContent = 'Читать больше';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = document.getElementById('audio-player');
+            const playlist = document.getElementById('playlist');
+            const playlistItems = playlist.getElementsByTagName('li');
+
+            function playTrack(track) {
+                audioPlayer.src = track.getAttribute('data-src');
+                audioPlayer.play();
+                track.classList.add('active');
+            }
+
+            function removeActiveClass() {
+                for (let i = 0; i < playlistItems.length; i++) {
+                    playlistItems[i].classList.remove('active');
+                }
+            }
+
+            playlist.addEventListener('click', function(e) {
+                if (e.target && e.target.nodeName === "LI") {
+                    removeActiveClass();
+                    playTrack(e.target);
+                }
+            });
+
+            audioPlayer.addEventListener('ended', function() {
+                let currentTrack = playlist.getElementsByClassName('active')[0];
+                let nextTrack = currentTrack.nextElementSibling;
+                if (nextTrack) {
+                    removeActiveClass();
+                    playTrack(nextTrack);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

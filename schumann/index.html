@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Роберт Александер Шуман</title>
+    <link rel="icon" href="../images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #1d3557, #457b9d);
+            color: #fff;
+            text-align: center;
+            padding: 60px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 1.2em;
+            opacity: 0.8;
+        }
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 40px;
+            gap: 40px;
+        }
+        .main-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        .sidebar {
+            flex: 0 0 350px;
+        }
+        .photo {
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .photo img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .photo:hover img {
+            transform: scale(1.05);
+        }
+        .music-player {
+            width: 100%;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .audio-player {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .playlist {
+            list-style-type: none;
+            padding: 0;
+        }
+        .playlist li {
+            cursor: pointer;
+            padding: 10px;
+            margin-bottom: 5px;
+            background-color: #e5e7eb;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .playlist li:hover {
+            background-color: #d1d5db;
+            transform: translateX(5px);
+        }
+        .playlist li.active {
+            background-color: #457b9d;
+            color: white;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #1d3557;
+            border-bottom: 2px solid #457b9d;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 40px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: #457b9d;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -38px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: #457b9d;
+            border: 4px solid #f0f8ff;
+        }
+        .quote {
+            font-style: italic;
+            color: #555;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 5px solid #457b9d;
+            background-color: #e5e7eb;
+            border-radius: 0 10px 10px 0;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 24px;
+            background-color: #457b9d;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .back-button:hover {
+            background-color: #1d3557;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        #readMoreBtn {
+            background-color: #457b9d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+        #readMoreBtn:hover {
+            background-color: #1d3557;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .hidden {
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            .sidebar {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Роберт Александер Шуман</h1>
+            <p class="subtitle">Немецкий композитор, пианист, дирижёр и музыкальный критик (1810-1856 гг.)</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content">
+            <div class="main-info">
+                <h2>Биография</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <p><strong>1810</strong> - Родился 8 июня в городе Цвиккау в семье книгоиздателя.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1828</strong> - Поступил в Лейпцигский университет на юридический факультет.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1830</strong> - Вернулся в Лейпциг и продолжил занятия музыкой с Фридрихом Виком.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1834</strong> - Основал в Лейпциге «Новый музыкальный журнал».</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1840</strong> - Женился на Кларе Вик, талантливой пианистке.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1841-1851</strong> - Написал четыре симфонии.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1843</strong> - Создал ораторию «Рай и Пери».</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1848</strong> - Написал оперу «Геновева».</p>
+                    </div>
+                    <div class="timeline-item">
+                        <p><strong>1856</strong> - Скончался 29 июля в Энденипе близ Бонна.</p>
+                    </div>
+                </div>
+                
+                <div id="additionalInfo" class="hidden">
+                    <p>Шуман был одним из самых ярких представителей музыкального романтизма.</p>
+                    <p>Его творчество охватывает различные жанры: фортепианные и камерные произведения, песни, симфонические и хоровые сочинения, оперу.</p>
+                    <p>Шуман также известен своей литературной деятельностью как музыкальный критик.</p>
+                    <p>Его музыка отличается глубокой эмоциональностью, лиризмом и новаторским подходом к форме и гармонии.</p>
+                    <p>Шуман оказал значительное влияние на развитие музыки XIX века и последующих поколений композиторов.</p>
+                </div>
+                
+                <button id="readMoreBtn">Читать больше</button>
+                
+                <h2>Известные произведения</h2>
+                <ul>
+                    <li>«Бабочки» (1831)</li>
+                    <li>«Карнавал» (1835)</li>
+                    <li>«Симфонические этюды» (1834-1837)</li>
+                    <li>«Фантастические пьесы» (1837)</li>
+                    <li>«Детские сцены» (1838)</li>
+                    <li>«Крейслериана» (1838)</li>
+                    <li>Вокальный цикл «Любовь поэта» (1840)</li>
+                    <li>Фортепианный концерт ля минор (1841)</li>
+                    <li>Симфония №1 «Весенняя» (1841)</li>
+                    <li>Симфония №4 ре минор (1851)</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar">
+                <div class="photo">
+                    <img src="../schumann/images/schumann.jpg" alt="Роберт Александер Шуман" title="Портрет Роберта Александера Шумана">
+                </div>
+                <div class="music-player">
+                    <audio id="audio-player" class="audio-player" controls>
+                        Your browser does not support the audio element.
+                    </audio>
+                    <ul class="playlist" id="playlist">
+                        <li data-src="../schumann/music/02,1 - Роберт Шуман Дед Мороз.mp3">Дед Мороз</li>
+                        <li data-src="../schumann/music/04,2 - Р.Шуман - _Карнавал_- Флорестан (www.hotplayer.ru).mp3">Карнавал: Флорестан</li>
+                        <li data-src="../schumann/music/04.1 - Шуман - Карнавал №5 Эвзебий (www.hotplayer.ru).mp3">Карнавал №5: Эвзебий</li>
+                        <li data-src="../schumann/music/10 - Шуман — Фортепианный концерт ля минор (www.lightaudio.ru).mp3">Фортепианный концерт (ля минор)</li>
+                        <li data-src="../schumann/music/046 - Шуман Первая утрата.MP3">Первая утрата</li>
+                        <li data-src="../schumann/music/Artur Rubinstein - Шуман. Шопен (из Карнавала) (mp3ostrov.com).mp3">Шопен (из Карнавала)</li>
+                    </ul>
+                </div>
+                <h2>Интересные факты</h2>
+                <ul>
+                    <li>Шуман изначально планировал стать юристом, но страсть к музыке изменила его жизненный путь.</li>
+                    <li>Из-за травмы руки он был вынужден отказаться от карьеры пианиста и сосредоточился на композиции.</li>
+                    <li>Его жена, Клара Шуман, была выдающейся пианисткой и часто исполняла произведения мужа.</li>
+                    <li>Шуман страдал от психического заболевания, которое сильно повлияло на последние годы его жизни.</li>
+                    <li>Он создал вымышленных персонажей Флорестана и Эвсебия, которые олицетворяли разные стороны его личности и творчества.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="quote">
+            "Разум ошибается, чувство — никогда" - Роберт Шуман
+        </div>
+        
+        <a href="../" class="back-button">Вернуться к списку композиторов</a>
+    </div>
+
+    <script>
+        document.getElementById('readMoreBtn').addEventListener('click', function() {
+            var additionalInfo = document.getElementById('additionalInfo');
+            var btn = document.getElementById('readMoreBtn');
+            
+            if (additionalInfo.classList.contains('hidden')) {
+                additionalInfo.classList.remove('hidden');
+                btn.textContent = 'Скрыть';
+            } else {
+                additionalInfo.classList.add('hidden');
+                btn.textContent = 'Читать больше';
+            }
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = document.getElementById('audio-player');
+            const playlist = document.getElementById('playlist');
+            const playlistItems = playlist.getElementsByTagName('li');
+
+            function playTrack(track) {
+                audioPlayer.src = track.getAttribute('data-src');
+                audioPlayer.play();
+                track.classList.add('active');
+            }
+
+            function removeActiveClass() {
+                for (let i = 0; i < playlistItems.length; i++) {
+                    playlistItems[i].classList.remove('active');
+                }
+            }
+
+            playlist.addEventListener('click', function(e) {
+                if (e.target && e.target.nodeName === "LI") {
+                    removeActiveClass();
+                    playTrack(e.target);
+                }
+            });
+
+            audioPlayer.addEventListener('ended', function() {
+                let currentTrack = playlist.getElementsByClassName('active')[0];
+                let nextTrack = currentTrack.nextElementSibling;
+                if (nextTrack) {
+                    removeActiveClass();
+                    playTrack(nextTrack);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
